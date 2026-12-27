@@ -53,27 +53,33 @@ public class RFCableBlockEntity extends IEBaseBlockEntity
 {
     final CableBlockEnergyManager rfBlockManager;
     final Item cableItem;
+    final CableCode cableCode; //LV, MV, HV
 
     final Map<Direction, IEBlockCapabilityCaches.IEBlockCapabilityCache<IEnergyStorage>> neighbors = IEBlockCapabilityCaches.allNeighbors(
             Capabilities.EnergyStorage.BLOCK, this
     );
 
-    private RFCableBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int transferLimit, Item cableItem) {
+    private RFCableBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int transferLimit, boolean isIsolated, Item cableItem, CableCode cableCode) {
         super(type, pos, state);
         this.cableItem = cableItem;
-        this.rfBlockManager = new CableBlockEnergyManager(this, transferLimit);
+        this.cableCode = cableCode;
+        this.rfBlockManager = new CableBlockEnergyManager(this, transferLimit, isIsolated);
     }
 
     public static RFCableBlockEntity createLv(BlockPos pos, BlockState state){
-        return new RFCableBlockEntity(IMBlockEntities.ELECTRIC_CABLE_LV.get(), pos, state, 512, IMBlocks.ELECTRIC_CABLE_LV.asItem());
+        return new RFCableBlockEntity(IMBlockEntities.ELECTRIC_CABLE_LV.get(), pos, state, 512,false, IMBlocks.ELECTRIC_CABLE_LV.asItem(), CableCode.LV);
     }
 
     public static RFCableBlockEntity createMv(BlockPos pos, BlockState state){
-        return new RFCableBlockEntity(IMBlockEntities.ELECTRIC_CABLE_MV.get(), pos, state, 4096, IMBlocks.ELECTRIC_CABLE_MV.asItem());
+        return new RFCableBlockEntity(IMBlockEntities.ELECTRIC_CABLE_MV.get(), pos, state, 4096,false, IMBlocks.ELECTRIC_CABLE_MV.asItem(), CableCode.MV);
+    }
+
+    public static RFCableBlockEntity createMvIsolated(BlockPos pos, BlockState state){
+        return new RFCableBlockEntity(IMBlockEntities.ELECTRIC_CABLE_MV_ISOLATED.get(), pos, state, 4096,true, IMBlocks.ELECTRIC_CABLE_MV_ISOLATED.asItem(), CableCode.MV);
     }
 
     public static RFCableBlockEntity createHv(BlockPos pos, BlockState state){
-        return new RFCableBlockEntity(IMBlockEntities.ELECTRIC_CABLE_HV.get(), pos, state, 65536, IMBlocks.ELECTRIC_CABLE_HV.asItem());
+        return new RFCableBlockEntity(IMBlockEntities.ELECTRIC_CABLE_HV.get(), pos, state, 65536,false, IMBlocks.ELECTRIC_CABLE_HV.asItem(), CableCode.HV);
     }
 
     public CableBlockEnergyManager getRFBlockManager() {
@@ -278,7 +284,7 @@ public class RFCableBlockEntity extends IEBaseBlockEntity
 
     private boolean isSameCable(RFCableBlockEntity cable){
         if(cable == null) return false;
-        return cable.cableItem.equals(this.cableItem);
+        return this.cableCode.equals(cable.cableCode);
     }
 
     protected void markSyncToClient(){
@@ -355,5 +361,9 @@ public class RFCableBlockEntity extends IEBaseBlockEntity
         NeighborStatus(int code){
             this.code = code;
         }
+    }
+
+    public enum CableCode {
+        LV,MV,HV;
     }
 }

@@ -245,6 +245,7 @@
 
   "block.immersive_metallurgy.electric_cable_lv": "低压电缆",
   "block.immersive_metallurgy.electric_cable_mv": "中压电缆",
+  "block.immersive_metallurgy.electric_cable_mv_isolated": "绝缘中压电缆",
   "block.immersive_metallurgy.electric_cable_hv": "高压电缆",
   "block.immersive_metallurgy.sap_collector": "树脂采集器",
   "block.immersive_metallurgy.casting_channel": "浇铸道",

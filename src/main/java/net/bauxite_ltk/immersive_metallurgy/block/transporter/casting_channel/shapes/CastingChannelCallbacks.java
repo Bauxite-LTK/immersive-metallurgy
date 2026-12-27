@@ -1,4 +1,4 @@
-package net.bauxite_ltk.immersive_metallurgy.callback;
+package net.bauxite_ltk.immersive_metallurgy.block.transporter.casting_channel.shapes;
 
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.client.ieobj.BlockCallback;

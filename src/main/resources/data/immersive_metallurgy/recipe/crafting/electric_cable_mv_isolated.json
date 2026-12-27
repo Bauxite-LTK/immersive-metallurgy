@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "immersive_metallurgy:electric_cable_mv"
+    },
+    {
+      "item": "immersiveengineering:plate_duroplast"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "immersive_metallurgy:electric_cable_mv_isolated"
+  }
+}

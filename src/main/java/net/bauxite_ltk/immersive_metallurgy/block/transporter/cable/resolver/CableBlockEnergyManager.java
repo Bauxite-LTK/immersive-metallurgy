@@ -28,13 +28,15 @@ public class CableBlockEnergyManager implements ICableNodeInBlockManager<Integer
     Map<BlockFace, Integer> connectFaces = new Object2IntArrayMap<>();
     EnumSet<Direction> hasEnergyStorageDirections = EnumSet.noneOf(Direction.class);
     final int transferLimit;
+    final boolean isIsolated;
 
     public static final Direction[] DIRECTIONS = Direction.values();
 
 
-    public CableBlockEnergyManager(RFCableBlockEntity be, int transferLimit){
+    public CableBlockEnergyManager(RFCableBlockEntity be, int transferLimit, boolean isIsolated){
         this.parentBE = be;
         this.transferLimit = transferLimit;
+        this.isIsolated = isIsolated;
     }
 
     private RFCableNodeInWorld createNode(Direction att){
@@ -255,11 +257,13 @@ public class CableBlockEnergyManager implements ICableNodeInBlockManager<Integer
 
     @Override
     public Integer handleResourceOutput(Integer resource, BlockFace outputFace, boolean simulate) {
+        // Shouldn't extract energy from cable
         return 0;
     }
 
     @Override
     public Integer handleResourceOutput(int amount, BlockFace outputFace, boolean simulate) {
+        // Shouldn't extract energy from cable
         return 0;
     }
 
@@ -269,16 +273,16 @@ public class CableBlockEnergyManager implements ICableNodeInBlockManager<Integer
     public CableConnectionKey getCableConnectionKey(long gameTime) {
         if(gameTime == timeLastGetKey) return keyLastTick;
         timeLastGetKey = gameTime;
-        keyLastTick = new CableConnectionKey(nodeMap);
+        keyLastTick = new CableConnectionKey(nodeMap, isIsolated);
         return keyLastTick;
     }
 
     public CableConnectionKey getCableConnectionKey(){
-        return new CableConnectionKey(nodeMap);
+        return new CableConnectionKey(nodeMap, isIsolated);
     }
 
     public void refreshCableConnectionKey(){
-        keyLastTick = new CableConnectionKey(nodeMap);
+        keyLastTick = new CableConnectionKey(nodeMap, isIsolated);
     }
 
     @Override

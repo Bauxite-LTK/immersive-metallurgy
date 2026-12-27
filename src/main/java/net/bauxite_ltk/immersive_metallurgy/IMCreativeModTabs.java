@@ -23,6 +23,7 @@ public class IMCreativeModTabs {
                 output.accept(IMBlocks.ADVANCED_COKE_OVEN_BRICKS);
                 output.accept(IMBlocks.ELECTRIC_CABLE_LV.asItem());
                 output.accept(IMBlocks.ELECTRIC_CABLE_MV.asItem());
+                output.accept(IMBlocks.ELECTRIC_CABLE_MV_ISOLATED.asItem());
                 output.accept(IMBlocks.ELECTRIC_CABLE_HV.asItem());
                 output.accept(IMBlocks.MASON_PINE_LOG);
                 output.accept(IMBlocks.MASON_PINE_WOOD);

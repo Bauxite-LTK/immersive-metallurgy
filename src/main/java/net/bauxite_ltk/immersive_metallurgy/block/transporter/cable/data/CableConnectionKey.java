@@ -8,14 +8,15 @@ import java.util.*;
 public record CableConnectionKey(
         EnumSet<Direction> nodes,
         EnumMap<Direction, EnumSet<Direction>> allConnections,
-        EnumMap<Direction, EnumSet<Direction>> allObstacles
+        EnumMap<Direction, EnumSet<Direction>> allObstacles,
+        Boolean isIsolated
 ) {
     public static CableConnectionKey defaultKey(){
-        return new CableConnectionKey(EnumSet.noneOf(Direction.class) , new EnumMap<>(Direction.class), new EnumMap<>(Direction.class));
+        return new CableConnectionKey(EnumSet.noneOf(Direction.class) , new EnumMap<>(Direction.class), new EnumMap<>(Direction.class), false);
     }
 
-    public CableConnectionKey(Map<Direction, ? extends CableNode> nodeMap){
-        this(EnumSet.noneOf(Direction.class) , new EnumMap<>(Direction.class), new EnumMap<>(Direction.class));
+    public CableConnectionKey(Map<Direction, ? extends CableNode> nodeMap, Boolean isIsolated){
+        this(EnumSet.noneOf(Direction.class) , new EnumMap<>(Direction.class), new EnumMap<>(Direction.class),isIsolated);
         for(Direction att : Direction.values()){
             CableNode node = nodeMap.get(att);
             if(node == null) continue;
@@ -32,11 +33,11 @@ public record CableConnectionKey(
     @Override
     public boolean equals(Object object) {
         if (!(object instanceof CableConnectionKey that)) return false;
-        return Objects.equals(nodes, that.nodes) && Objects.equals(allObstacles, that.allObstacles) && Objects.equals(allConnections, that.allConnections);
+        return isIsolated == that.isIsolated && Objects.equals(nodes, that.nodes) && Objects.equals(allObstacles, that.allObstacles) && Objects.equals(allConnections, that.allConnections);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(nodes, allConnections, allObstacles);
+        return Objects.hash(nodes, allConnections, allObstacles, isIsolated);
     }
 }

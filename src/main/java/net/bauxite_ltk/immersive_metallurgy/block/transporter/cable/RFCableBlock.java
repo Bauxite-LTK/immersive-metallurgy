@@ -48,20 +48,28 @@ public class RFCableBlock extends IEEntityBlock<RFCableBlockEntity> {
 
     public static final EnumProperty<Direction> DEFAULT_FACING_PROP = IEProperties.FACING_ALL;
     public final int transferLimit;
+    final boolean isIsolated;
 
-    public RFCableBlock(Supplier<BlockEntityType<RFCableBlockEntity>> tileType, Properties blockProps, int transferLimit) {
+    public RFCableBlock(Supplier<BlockEntityType<RFCableBlockEntity>> tileType, Properties blockProps, int transferLimit, boolean isIsolated) {
         super(tileType, blockProps.sound(SoundType.COPPER).strength(0.5f,2));
         this.transferLimit = transferLimit;
+        this.isIsolated = isIsolated;
     }
+
     public static RFCableBlock forLv(Properties blockProps){
-        return new RFCableBlock(IMBlockEntities.ELECTRIC_CABLE_LV, blockProps, 512);
+        return new RFCableBlock(IMBlockEntities.ELECTRIC_CABLE_LV, blockProps, 512, false);
     }
+
     public static RFCableBlock forMv(Properties blockProps){
-        return new RFCableBlock(IMBlockEntities.ELECTRIC_CABLE_MV, blockProps, 4096);
+        return new RFCableBlock(IMBlockEntities.ELECTRIC_CABLE_MV, blockProps, 4096, false);
+    }
+
+    public static RFCableBlock forMvIsolated(Properties blockProps){
+        return new RFCableBlock(IMBlockEntities.ELECTRIC_CABLE_MV_ISOLATED, blockProps, 4096, true);
     }
 
     public static RFCableBlock forHv(Properties blockProps){
-        return new RFCableBlock(IMBlockEntities.ELECTRIC_CABLE_HV, blockProps, 32768);
+        return new RFCableBlock(IMBlockEntities.ELECTRIC_CABLE_HV, blockProps, 32768, false);
     }
 
     @Override
@@ -103,6 +111,7 @@ public class RFCableBlock extends IEEntityBlock<RFCableBlockEntity> {
     public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         super.entityInside(state, level, pos, entity);
         if(level instanceof ClientLevel) return;
+        if(isIsolated) return;
         if(electrocuteTicks > 0){
             electrocuteTicks--;
             return;

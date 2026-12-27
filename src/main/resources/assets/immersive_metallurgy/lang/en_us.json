@@ -245,6 +245,7 @@
 
   "block.immersive_metallurgy.electric_cable_lv": "LV Electric Cable",
   "block.immersive_metallurgy.electric_cable_mv": "MV Electric Cable",
+  "block.immersive_metallurgy.electric_cable_mv_isolated": "Isolated MV Electric Cable",
   "block.immersive_metallurgy.electric_cable_hv": "HV Electric Cable",
   "block.immersive_metallurgy.sap_collector": "Sap Collector",
   "block.immersive_metallurgy.casting_channel": "Casting Channel",

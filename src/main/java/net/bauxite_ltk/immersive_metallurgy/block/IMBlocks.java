@@ -133,6 +133,7 @@ public class IMBlocks {
 
     public static final DeferredBlock<RFCableBlock> ELECTRIC_CABLE_LV = registerBlockIM("electric_cable_lv", "electric_cable_lv.idle", () -> RFCableBlock.forLv(METAL_PROPERTIES_DYNAMIC.get()));
     public static final DeferredBlock<RFCableBlock> ELECTRIC_CABLE_MV = registerBlockIM("electric_cable_mv","electric_cable_mv.idle", () -> RFCableBlock.forMv(METAL_PROPERTIES_DYNAMIC.get()));
+    public static final DeferredBlock<RFCableBlock> ELECTRIC_CABLE_MV_ISOLATED = registerBlockIM("electric_cable_mv_isolated","electric_cable_mv.idle", () -> RFCableBlock.forMvIsolated(METAL_PROPERTIES_DYNAMIC.get()));
     public static final DeferredBlock<RFCableBlock> ELECTRIC_CABLE_HV = registerBlockIM("electric_cable_hv","electric_cable_hv.idle", () -> RFCableBlock.forHv(METAL_PROPERTIES_DYNAMIC.get()));
     public static final DeferredBlock<CastingChannelBlock> CASTING_CHANNEL = registerBlockIM("casting_channel","casting_channel.idle", () -> new CastingChannelBlock(METAL_PROPERTIES_DYNAMIC.get()));
 

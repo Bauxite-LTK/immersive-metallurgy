@@ -25,6 +25,7 @@ public class IMBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(IMBlocks.ELECTRIC_CABLE_LV.get())
                 .add(IMBlocks.ELECTRIC_CABLE_MV.get())
+                .add(IMBlocks.ELECTRIC_CABLE_MV_ISOLATED.get())
                 .add(IMBlocks.ELECTRIC_CABLE_HV.get())
                 .add(IMBlocks.CASTING_CHANNEL.get());
 
@@ -103,6 +104,8 @@ public class IMBlockTagProvider extends BlockTagsProvider {
                 .add(IMBlocks.ADVANCED_COKE_OVEN_BRICKS.get())
                 .add(IMBlocks.ELECTRIC_CABLE_LV.get())
                 .add(IMBlocks.ELECTRIC_CABLE_MV.get())
+                .add(IMBlocks.ELECTRIC_CABLE_MV_ISOLATED.get())
+                .add(IMBlocks.ELECTRIC_CABLE_HV.get())
                 .add(IMBlocks.CASTING_CHANNEL.get())
                 .add(IMBlocks.SAP_COLLECTOR.get());
 

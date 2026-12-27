@@ -74,6 +74,10 @@ public class IMBlockEntities {
             "electric_cable_mv", makeType(RFCableBlockEntity::createMv, IMBlocks.ELECTRIC_CABLE_MV)
     );
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RFCableBlockEntity>> ELECTRIC_CABLE_MV_ISOLATED = BLOCK_ENTITIES.register(
+            "electric_cable_mv_isolated", makeType(RFCableBlockEntity::createMvIsolated, IMBlocks.ELECTRIC_CABLE_MV_ISOLATED)
+    );
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RFCableBlockEntity>> ELECTRIC_CABLE_HV = BLOCK_ENTITIES.register(
             "electric_cable_hv", makeType(RFCableBlockEntity::createHv, IMBlocks.ELECTRIC_CABLE_HV)
     );

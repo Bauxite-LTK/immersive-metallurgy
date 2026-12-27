@@ -1,4 +1,4 @@
-package net.bauxite_ltk.immersive_metallurgy.callback;
+package net.bauxite_ltk.immersive_metallurgy.block.transporter.cable.shapes;
 
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.client.ieobj.BlockCallback;
@@ -49,13 +49,19 @@ public class AttachmentCableCallbacks implements BlockCallback<CableConnectionKe
 
         for(Direction att : Direction.values()){
             boolean isExist = key.nodes().contains(att);
+            boolean isIsolated = key.isIsolated();
             var nodeConnections = key.allConnections().get(att);
             var nodeObstacles = key.allObstacles().get(att);
+
             if(isExist){
+
                 if(nodeConnections == null || (nodeConnections.size()<=1 && !nodeConnections.contains(att))){
                     parts.add(String.format("terminal_%s", att.getName()));
                 }
-                else parts.add("center_" + att.getName());
+                else {
+                    if(isIsolated) parts.add(String.format("iso_center_%s", att.getName()));
+                    parts.add(String.format("center_%s", att.getName()));
+                }
             }
 
             if(nodeConnections != null){
@@ -63,8 +69,11 @@ public class AttachmentCableCallbacks implements BlockCallback<CableConnectionKe
                     if(nodeConnections.contains(con)) {
                         if(att.equals(con))
                             parts.add(String.format("terminal_%s", att.getName()));
-                        else
-                            parts.add(String.format("connection_%s_%s", att.getName(), con.getName()));
+                        else{
+                            if(isIsolated) parts.add(String.format("isolation_%s_%s", att.getName(), con.getName()));
+                            else parts.add(String.format("connection_%s_%s", att.getName(), con.getName()));
+                        }
+
                     }
                 }
             }
