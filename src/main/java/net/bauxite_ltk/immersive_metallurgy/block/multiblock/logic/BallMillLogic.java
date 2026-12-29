@@ -22,7 +22,10 @@ import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.inventory.SlotwiseItemHandler;
 import blusunrize.immersiveengineering.common.util.inventory.WrappingItemHandler;
 import blusunrize.immersiveengineering.common.util.sound.MultiblockSound;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcess;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcessInMachine;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcessor;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMProcessContext;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.shapes.BallMillShapes;
 import net.bauxite_ltk.immersive_metallurgy.crafting.BallMillRecipe;
 import net.minecraft.core.BlockPos;
@@ -106,7 +109,7 @@ public class BallMillLogic implements
         if(state.energy.getEnergyStored() <= 0||state.processor.getQueueSize() >= state.processor.getMaxQueueSize())
             return;
         final int[] usedInvSlots = new int[NUM_INPUT_SLOTS];
-        for(MultiblockProcess<?, ?> process : state.processor.getQueue())
+        for(IMMultiblockProcess<?, ?> process : state.processor.getQueue())
             if(process instanceof IMMultiblockProcessInMachine)
                 for(int i : ((IMMultiblockProcessInMachine<?>)process).getInputSlots())
                     usedInvSlots[i]++;
@@ -203,14 +206,14 @@ public class BallMillLogic implements
 
 
 
-    public static class State implements IMultiblockState, ProcessContext.ProcessContextInMachine<BallMillRecipe>
+    public static class State implements IMultiblockState, IMProcessContext.IMProcessContextInMachine<BallMillRecipe>
     {
         private final AveragingEnergyStorage energy = new AveragingEnergyStorage(ENERGY_CAPACITY);
 
         private boolean active;
         private float barrelAngle;
         public final RedstoneControl.RSState rsState = RedstoneControl.RSState.enabledByDefault();
-        public final MultiblockProcessor.InMachineProcessor<BallMillRecipe> processor;
+        public final IMMultiblockProcessor.InMachineProcessor<BallMillRecipe> processor;
         private final SlotwiseItemHandler inventory;
         public final BallMillTanks tanks = new BallMillTanks();
 
@@ -234,7 +237,7 @@ public class BallMillLogic implements
             ), markDirty);
             this.itemOutput = ctx.getCapabilityAt(Capabilities.ItemHandler.BLOCK, OUTPUT_OFFSET);
             this.fluidOutput = ctx.getCapabilityAt(Capabilities.FluidHandler.BLOCK, OUTPUT_FLUID_OFFSET);
-            this.processor = new MultiblockProcessor.InMachineProcessor<>(
+            this.processor = new IMMultiblockProcessor.InMachineProcessor<>(
                     NUM_INPUT_SLOTS, 0, NUM_INPUT_SLOTS, markDirty, BallMillRecipe.RECIPES::getById
             );
             this.itemInputCap = new WrappingItemHandler(

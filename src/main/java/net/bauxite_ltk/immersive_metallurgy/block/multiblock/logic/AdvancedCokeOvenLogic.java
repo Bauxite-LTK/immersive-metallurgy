@@ -23,6 +23,8 @@ import blusunrize.immersiveengineering.common.util.inventory.SlotwiseItemHandler
 import blusunrize.immersiveengineering.common.util.inventory.WrappingItemHandler;
 import blusunrize.immersiveengineering.common.util.sound.MultiblockSound;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcessInMachine;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcessor;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMProcessContext;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.shapes.AdvancedCokeOvenShapes;
 import net.bauxite_ltk.immersive_metallurgy.block.util.IMRelativeBlockFace;
 import net.bauxite_ltk.immersive_metallurgy.crafting.AdvancedCokeOvenRecipe;
@@ -166,7 +168,7 @@ public class AdvancedCokeOvenLogic implements
 
 
     public static class CokeOvenThread
-            implements ProcessContext.ProcessContextInMachine<AdvancedCokeOvenRecipe>
+            implements IMProcessContext.IMProcessContextInMachine<AdvancedCokeOvenRecipe>
     {
         private static final int INPUT_SLOT_I = 0;
         private static final int OUTPUT_SLOT_I = 1;
@@ -175,7 +177,7 @@ public class AdvancedCokeOvenLogic implements
         private final Supplier<AveragingEnergyStorage> energySup;
 
         public final RedstoneControl.RSState rsState = RedstoneControl.RSState.enabledByDefault();
-        public final MultiblockProcessor.InMachineProcessor<AdvancedCokeOvenRecipe> processor;
+        public final IMMultiblockProcessor.InMachineProcessor<AdvancedCokeOvenRecipe> processor;
 
         private final SlotwiseItemHandler inventory;
 
@@ -219,7 +221,7 @@ public class AdvancedCokeOvenLogic implements
             ), markDirty);
             this.fluidOilOutput = ctx.getCapabilityAt(Capabilities.FluidHandler.BLOCK, MF_OFFSETS.get(index).outputOil);
             this.fluidGasOutput = ctx.getCapabilityAt(Capabilities.FluidHandler.BLOCK, MF_OFFSETS.get(index).outputGas);
-            this.processor = new MultiblockProcessor.InMachineProcessor<>(
+            this.processor = new IMMultiblockProcessor.InMachineProcessor<>(
                     1,0,1,markDirty, AdvancedCokeOvenRecipe.RECIPES::getById
             );
             this.itemInputCap = new WrappingItemHandler(
@@ -242,6 +244,13 @@ public class AdvancedCokeOvenLogic implements
         }
 
         public void tickServer(IMultiblockContext<AdvancedCokeOvenLogic.State> context, Consumer<Boolean> shouldUpdate){
+
+            /*  FIXME: / by zero
+            *   IE MultiblockProcess has a bug in tick calculation.
+            *   Energy-per-tick will be zero when processing speed is decelerated to much.
+            *   And in that calculation, Energy-per-tick will act as divisor.
+            *   Which will create java.lang.ArithmeticException: / by zero.
+            */
             // processor do Tick and get status of 'active'
             final boolean active = this.processor.tickServer(this, context.getLevel(), context.getRedstoneInputValue(MF_OFFSETS.get(index).redStone, 0) == 0);
 

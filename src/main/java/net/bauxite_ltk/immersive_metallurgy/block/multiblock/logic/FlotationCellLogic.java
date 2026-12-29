@@ -21,6 +21,8 @@ import blusunrize.immersiveengineering.common.fluids.ArrayFluidHandler;
 import blusunrize.immersiveengineering.common.util.IESounds;
 import blusunrize.immersiveengineering.common.util.sound.MultiblockSound;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcessInMachine;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcessor;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMProcessContext;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.shapes.FlotationCellShapes;
 import net.bauxite_ltk.immersive_metallurgy.crafting.FlotationCellRecipe;
 import net.bauxite_ltk.immersive_metallurgy.util.IMUtils;
@@ -214,14 +216,14 @@ public class FlotationCellLogic implements
     }
 
 
-    public static class State implements IMultiblockState, ProcessContext.ProcessContextInMachine<FlotationCellRecipe>
+    public static class State implements IMultiblockState, IMProcessContext.IMProcessContextInMachine<FlotationCellRecipe>
     {
         private final AveragingEnergyStorage energy = new AveragingEnergyStorage(ENERGY_CAPACITY);
 
         private boolean active;
         private float bladeAngle;
         public final RedstoneControl.RSState rsState = RedstoneControl.RSState.enabledByDefault();
-        public final MultiblockProcessor.InMachineProcessor<FlotationCellRecipe> processor;
+        public final IMMultiblockProcessor.InMachineProcessor<FlotationCellRecipe> processor;
         public final FlotationCellTanks tanks = new FlotationCellTanks();
 
 
@@ -239,7 +241,7 @@ public class FlotationCellLogic implements
         {
             final Runnable markDirty = ctx.getMarkDirtyRunnable();
             //this.fluidOutput = ctx.getCapabilityAt(Capabilities.FluidHandler.BLOCK, OUTPUT_FLUID_OFFSET);
-            this.processor = new MultiblockProcessor.InMachineProcessor<>(
+            this.processor = new IMMultiblockProcessor.InMachineProcessor<>(
                     1, 0, 1, markDirty, FlotationCellRecipe.RECIPES::getById
             );
             this.fluidOutputTailing = ctx.getCapabilityAt(Capabilities.FluidHandler.BLOCK, FLUID_OUTPUT_TAILING_OFFSET);

@@ -20,6 +20,8 @@ import blusunrize.immersiveengineering.common.util.inventory.SlotwiseItemHandler
 import blusunrize.immersiveengineering.common.util.inventory.WrappingItemHandler;
 import blusunrize.immersiveengineering.common.util.sound.MultiblockSound;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.ContinuousCastingMachineProcessInMachine;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcessor;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMProcessContext;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.shapes.ContinuousCastingMachineShapes;
 import net.bauxite_ltk.immersive_metallurgy.crafting.GasFuelRecipe;
 import net.bauxite_ltk.immersive_metallurgy.crafting.ContinuousCastingMachineRecipe;
@@ -240,7 +242,7 @@ public class ContinuousCastingMachineLogic implements
     }
 
 
-    public static class State implements IMultiblockState, ProcessContext.ProcessContextInMachine<ContinuousCastingMachineRecipe>
+    public static class State implements IMultiblockState, IMProcessContext.IMProcessContextInMachine<ContinuousCastingMachineRecipe>
     {
         private final AveragingEnergyStorage energy = new AveragingEnergyStorage(ENERGY_CAPACITY);
         private int fuelTicks = 0;
@@ -252,7 +254,7 @@ public class ContinuousCastingMachineLogic implements
         private boolean playNoGasSound = false;
 
         public final RedstoneControl.RSState rsState = RedstoneControl.RSState.enabledByDefault();
-        public final MultiblockProcessor.InMachineProcessor<ContinuousCastingMachineRecipe> processor;
+        public final IMMultiblockProcessor.InMachineProcessor<ContinuousCastingMachineRecipe> processor;
         public final ContinuousCastingMachineLogic.ContinuousCastingMachineTanks tanks = new ContinuousCastingMachineLogic.ContinuousCastingMachineTanks();
         //private int temperature = 0;
         private final SlotwiseItemHandler inventory;
@@ -270,7 +272,7 @@ public class ContinuousCastingMachineLogic implements
         {
             final Runnable markDirty = ctx.getMarkDirtyRunnable();
             //this.fluidOutput = ctx.getCapabilityAt(Capabilities.FluidHandler.BLOCK, OUTPUT_FLUID_OFFSET);
-            this.processor = new MultiblockProcessor.InMachineProcessor<>(
+            this.processor = new IMMultiblockProcessor.InMachineProcessor<>(
                     1, 0, 1, markDirty, ContinuousCastingMachineRecipe.RECIPES::getById
             );
             this.inventory = SlotwiseItemHandler.makeWithGroups(List.of(

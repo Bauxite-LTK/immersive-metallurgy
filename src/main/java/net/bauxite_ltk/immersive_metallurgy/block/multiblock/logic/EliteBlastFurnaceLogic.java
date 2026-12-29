@@ -24,7 +24,10 @@ import blusunrize.immersiveengineering.common.util.Utils;
 import blusunrize.immersiveengineering.common.util.inventory.SlotwiseItemHandler;
 import blusunrize.immersiveengineering.common.util.inventory.WrappingItemHandler;
 import blusunrize.immersiveengineering.common.util.sound.MultiblockSound;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcess;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcessInMachine;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcessor;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMProcessContext;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.shapes.EliteBlastFurnaceShapes;
 import net.bauxite_ltk.immersive_metallurgy.crafting.EliteBlastFurnaceRecipe;
 import net.bauxite_ltk.immersive_metallurgy.fluid.IMFluids;
@@ -130,7 +133,7 @@ public class EliteBlastFurnaceLogic implements
         if(state.processor.getQueueSize() >= state.processor.getMaxQueueSize())
             return;
         final int[] usedInvSlots = new int[NUM_INPUT_SLOTS];
-        for(MultiblockProcess<?, ?> process : state.processor.getQueue())
+        for(IMMultiblockProcess<?, ?> process : state.processor.getQueue())
             if(process instanceof IMMultiblockProcessInMachine)
                 for(int i : ((IMMultiblockProcessInMachine<?>)process).getInputSlots())
                     usedInvSlots[i]++;
@@ -281,13 +284,13 @@ public class EliteBlastFurnaceLogic implements
     }
 
 
-    public static class State implements IMultiblockState, ProcessContext.ProcessContextInMachine<EliteBlastFurnaceRecipe>
+    public static class State implements IMultiblockState, IMProcessContext.IMProcessContextInMachine<EliteBlastFurnaceRecipe>
     {
         private final AveragingEnergyStorage energy = new AveragingEnergyStorage(1000);
 
         private boolean active;
         public final RedstoneControl.RSState rsState = RedstoneControl.RSState.enabledByDefault();
-        public final MultiblockProcessor.InMachineProcessor<EliteBlastFurnaceRecipe> processor;
+        public final IMMultiblockProcessor.InMachineProcessor<EliteBlastFurnaceRecipe> processor;
         public final EliteBlastFurnaceTanks tanks = new EliteBlastFurnaceTanks();
         private final SlotwiseItemHandler inventory;
         private int temperature = NATURAL_TEMPERATURE;
@@ -312,7 +315,7 @@ public class EliteBlastFurnaceLogic implements
         {
             final Runnable markDirty = ctx.getMarkDirtyRunnable();
             //this.fluidOutput = ctx.getCapabilityAt(Capabilities.FluidHandler.BLOCK, OUTPUT_FLUID_OFFSET);
-            this.processor = new MultiblockProcessor.InMachineProcessor<>(
+            this.processor = new IMMultiblockProcessor.InMachineProcessor<>(
                     1, 0, 1, markDirty, EliteBlastFurnaceRecipe.RECIPES::getById
             );
             this.inventory = SlotwiseItemHandler.makeWithGroups(List.of(

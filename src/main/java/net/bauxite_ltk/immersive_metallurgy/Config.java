@@ -32,6 +32,7 @@ public class Config {
         public final MultiblockRecipe.RecipeMultiplier eliteBlastFurnaceConfig;
         public final MultiblockRecipe.RecipeMultiplier hotAirFurnaceConfig;
         public final MultiblockRecipe.RecipeMultiplier continuousCastingMachineConfig;
+        public final MultiblockRecipe.RecipeMultiplier advancedCokeOvenConfig;
 
         Machines(ModConfigSpec.Builder builder)
         {
@@ -44,6 +45,7 @@ public class Config {
             eliteBlastFurnaceConfig = addMachineTimeModifiers(builder, "elite blast furnace");
             hotAirFurnaceConfig = addMachineTimeModifiers(builder, "hot air furnace");
             continuousCastingMachineConfig = addMachineEnergyTimeModifiers(builder, "continuous casting machine");
+            advancedCokeOvenConfig = addMachineEnergyTimeModifiers(builder, "advanced_coke_oven");
 
             builder.pop();
         }
@@ -87,14 +89,16 @@ public class Config {
 
         public void populateAPI()
         {
-            BallMillRecipe.MULTIPLIERS = () -> new MultiblockRecipe.RecipeMultiplier(ballMillConfig.timeModifier(),ballMillConfig.energyModifier());
-            HydrocycloneRecipe.MULTIPLIERS = () -> new MultiblockRecipe.RecipeMultiplier(hydrocycloneConfig.timeModifier(),hydrocycloneConfig.energyModifier());
-            FlotationCellRecipe.MULTIPLIERS = () -> new MultiblockRecipe.RecipeMultiplier(flotationCellConfig.timeModifier(),flotationCellConfig.energyModifier());
-            ThickenerRecipe.MULTIPLIERS = () -> new MultiblockRecipe.RecipeMultiplier(thickenerConfig.timeModifier(),thickenerConfig.energyModifier());
-            EliteBlastFurnaceRecipe.MULTIPLIERS = () -> new MultiblockRecipe.RecipeMultiplier(eliteBlastFurnaceConfig.timeModifier(),eliteBlastFurnaceConfig.energyModifier());
-            HotAirFurnaceRecipe.MULTIPLIERS = () -> new MultiblockRecipe.RecipeMultiplier(hotAirFurnaceConfig.timeModifier(),hotAirFurnaceConfig.energyModifier());
-            ContinuousCastingMachineRecipe.MULTIPLIERS = () -> new MultiblockRecipe.RecipeMultiplier(continuousCastingMachineConfig.timeModifier(),continuousCastingMachineConfig.energyModifier());
+            BallMillRecipe.MULTIPLIERS = () -> ballMillConfig;
+            HydrocycloneRecipe.MULTIPLIERS = () -> hydrocycloneConfig;
+            FlotationCellRecipe.MULTIPLIERS = () -> flotationCellConfig;
+            ThickenerRecipe.MULTIPLIERS = () -> thickenerConfig;
+            EliteBlastFurnaceRecipe.MULTIPLIERS = () -> eliteBlastFurnaceConfig;
+            HotAirFurnaceRecipe.MULTIPLIERS = () -> hotAirFurnaceConfig;
+            ContinuousCastingMachineRecipe.MULTIPLIERS = () -> continuousCastingMachineConfig;
+            AdvancedCokeOvenRecipe.MULTIPLIERS = () -> advancedCokeOvenConfig;
         }
+
     }
 
     static final ModConfigSpec SPEC = BUILDER.build();

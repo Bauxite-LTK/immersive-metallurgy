@@ -26,7 +26,7 @@ public class ContinuousCastingMachineProcessInMachine<R extends MultiblockRecipe
     }
 
     @Override
-    public boolean canProcess(ProcessContext.ProcessContextInMachine<R> context, Level level) {
+    public boolean canProcess(IMProcessContext.IMProcessContextInMachine<R> context, Level level) {
         if(context instanceof ContinuousCastingMachineLogic.State state){
             LevelDependentData<R> levelData = getLevelData(level);
             if(levelData.recipe() ==null){
@@ -44,7 +44,7 @@ public class ContinuousCastingMachineProcessInMachine<R extends MultiblockRecipe
     }
 
     @Override
-    public void doProcessTick(ProcessContext.ProcessContextInMachine<R> context, IMultiblockLevel level) {
+    public void doProcessTick(IMProcessContext.IMProcessContextInMachine<R> context, IMultiblockLevel level) {
         super.doProcessTick(context, level);
         if(context instanceof ContinuousCastingMachineLogic.State state){
             state.decreaseFuelTicks();

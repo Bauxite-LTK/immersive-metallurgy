@@ -22,6 +22,8 @@ import blusunrize.immersiveengineering.common.util.inventory.SlotwiseItemHandler
 import blusunrize.immersiveengineering.common.util.inventory.WrappingItemHandler;
 import blusunrize.immersiveengineering.common.util.sound.MultiblockSound;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcessInMachine;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcessor;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMProcessContext;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.shapes.ThickenerShapes;
 import net.bauxite_ltk.immersive_metallurgy.crafting.ThickenerRecipe;
 import net.minecraft.core.BlockPos;
@@ -194,7 +196,7 @@ public class ThickenerLogic implements
 
 
 
-    public static class State implements IMultiblockState, ProcessContext.ProcessContextInMachine<ThickenerRecipe>
+    public static class State implements IMultiblockState, IMProcessContext.IMProcessContextInMachine<ThickenerRecipe>
     {
         private final AveragingEnergyStorage energy = new AveragingEnergyStorage(ENERGY_CAPACITY);
 
@@ -202,7 +204,7 @@ public class ThickenerLogic implements
         private float agitatorAngle = 0;
 
         public final RedstoneControl.RSState rsState = RedstoneControl.RSState.enabledByDefault();
-        public final MultiblockProcessor.InMachineProcessor<ThickenerRecipe> processor;
+        public final IMMultiblockProcessor.InMachineProcessor<ThickenerRecipe> processor;
         private final SlotwiseItemHandler inventory;
         public final ThickenerTanks tanks = new ThickenerTanks();
 
@@ -225,7 +227,7 @@ public class ThickenerLogic implements
             this.itemOutput = ctx.getCapabilityAt(Capabilities.ItemHandler.BLOCK, ITEM_OUTPUT_OFFSET);
             this.fluidOutput = ctx.getCapabilityAt(Capabilities.FluidHandler.BLOCK, FLUID_OUTPUT_OFFSET);
             //this.fluidOutput = ctx.getCapabilityAt(Capabilities.FluidHandler.BLOCK, OUTPUT_FLUID_OFFSET);
-            this.processor = new MultiblockProcessor.InMachineProcessor<>(
+            this.processor = new IMMultiblockProcessor.InMachineProcessor<>(
                     1, 0, 1, markDirty, ThickenerRecipe.RECIPES::getById
             );
             this.itemOutputCap = new WrappingItemHandler(

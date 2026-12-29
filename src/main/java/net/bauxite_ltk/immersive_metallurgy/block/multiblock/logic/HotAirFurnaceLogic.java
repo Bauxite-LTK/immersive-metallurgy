@@ -20,6 +20,8 @@ import blusunrize.immersiveengineering.common.fluids.ArrayFluidHandler;
 import blusunrize.immersiveengineering.common.util.IESounds;
 import blusunrize.immersiveengineering.common.util.sound.MultiblockSound;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcessInMachine;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcessor;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMProcessContext;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.shapes.HotAirFurnaceShapes;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.shapes.HydrocycloneShapes;
 import net.bauxite_ltk.immersive_metallurgy.crafting.HotAirFurnaceRecipe;
@@ -167,14 +169,14 @@ public class HotAirFurnaceLogic implements
     }
 
 
-    public static class State implements IMultiblockState, ProcessContext.ProcessContextInMachine<HotAirFurnaceRecipe>
+    public static class State implements IMultiblockState, IMProcessContext.IMProcessContextInMachine<HotAirFurnaceRecipe>
     {
         private final AveragingEnergyStorage energy = new AveragingEnergyStorage(1000);
 
         private boolean active;
         private float recipeProgress = 0;
         public final RedstoneControl.RSState rsState = RedstoneControl.RSState.enabledByDefault();
-        public final MultiblockProcessor.InMachineProcessor<HotAirFurnaceRecipe> processor;
+        public final IMMultiblockProcessor.InMachineProcessor<HotAirFurnaceRecipe> processor;
         public final HotAirFurnaceLogic.HotAirFurnaceTanks tanks = new HotAirFurnaceLogic.HotAirFurnaceTanks();
         //private int temperature = 0;
 
@@ -190,7 +192,7 @@ public class HotAirFurnaceLogic implements
         {
             final Runnable markDirty = ctx.getMarkDirtyRunnable();
             //this.fluidOutput = ctx.getCapabilityAt(Capabilities.FluidHandler.BLOCK, OUTPUT_FLUID_OFFSET);
-            this.processor = new MultiblockProcessor.InMachineProcessor<>(
+            this.processor = new IMMultiblockProcessor.InMachineProcessor<>(
                     1, 0, 1, markDirty, HotAirFurnaceRecipe.RECIPES::getById
             );
             this.fluidOutputAir = ctx.getCapabilityAt(Capabilities.FluidHandler.BLOCK, OUTPUT_AIR_OFFSET);

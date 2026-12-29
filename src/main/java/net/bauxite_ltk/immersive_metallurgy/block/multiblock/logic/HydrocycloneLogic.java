@@ -22,6 +22,8 @@ import blusunrize.immersiveengineering.common.util.inventory.SlotwiseItemHandler
 import blusunrize.immersiveengineering.common.util.inventory.WrappingItemHandler;
 import blusunrize.immersiveengineering.common.util.sound.MultiblockSound;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcessInMachine;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMMultiblockProcessor;
+import net.bauxite_ltk.immersive_metallurgy.block.multiblock.process.IMProcessContext;
 import net.bauxite_ltk.immersive_metallurgy.block.multiblock.shapes.HydrocycloneShapes;
 import net.bauxite_ltk.immersive_metallurgy.crafting.HydrocycloneRecipe;
 import net.minecraft.core.BlockPos;
@@ -185,14 +187,14 @@ public class HydrocycloneLogic implements
 
 
 
-    public static class State implements IMultiblockState, ProcessContext.ProcessContextInMachine<HydrocycloneRecipe>
+    public static class State implements IMultiblockState, IMProcessContext.IMProcessContextInMachine<HydrocycloneRecipe>
     {
         private final AveragingEnergyStorage energy = new AveragingEnergyStorage(ENERGY_CAPACITY);
 
         private boolean active;
         private float recipeProgress = 0;
         public final RedstoneControl.RSState rsState = RedstoneControl.RSState.enabledByDefault();
-        public final MultiblockProcessor.InMachineProcessor<HydrocycloneRecipe> processor;
+        public final IMMultiblockProcessor.InMachineProcessor<HydrocycloneRecipe> processor;
         private final SlotwiseItemHandler inventory;
         public final HydrocycloneTanks tanks = new HydrocycloneTanks();
 
@@ -215,7 +217,7 @@ public class HydrocycloneLogic implements
             this.itemOutput = ctx.getCapabilityAt(Capabilities.ItemHandler.BLOCK, ITEM_OUTPUT_OFFSET);
             this.fluidOutput = ctx.getCapabilityAt(Capabilities.FluidHandler.BLOCK, FLUID_OUTPUT_OFFSET);
             //this.fluidOutput = ctx.getCapabilityAt(Capabilities.FluidHandler.BLOCK, OUTPUT_FLUID_OFFSET);
-            this.processor = new MultiblockProcessor.InMachineProcessor<>(
+            this.processor = new IMMultiblockProcessor.InMachineProcessor<>(
                     1, 0, 1, markDirty, HydrocycloneRecipe.RECIPES::getById
             );
             this.itemOutputCap = new WrappingItemHandler(
