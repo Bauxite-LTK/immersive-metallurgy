@@ -211,7 +211,10 @@ public class AdvancedCokeOvenLogic implements
             final Runnable markDirty = ctx.getMarkDirtyRunnable();
             this.inventory = SlotwiseItemHandler.makeWithGroups(List.of(
                     new SlotwiseItemHandler.IOConstraintGroup(
-                            SlotwiseItemHandler.IOConstraint.input((item) -> AdvancedCokeOvenRecipe.isInputValid(ctx.levelSupplier().get(), item)), 1),
+                            new SlotwiseItemHandler.IOConstraint(
+                                    true,
+                                    item -> AdvancedCokeOvenRecipe.isInputValid(ctx.levelSupplier().get(), item)
+                            ), 1),
                     new SlotwiseItemHandler.IOConstraintGroup(SlotwiseItemHandler.IOConstraint.OUTPUT, 1)
             ), markDirty);
             this.fluidOilOutput = ctx.getCapabilityAt(Capabilities.FluidHandler.BLOCK, MF_OFFSETS.get(index).outputOil);

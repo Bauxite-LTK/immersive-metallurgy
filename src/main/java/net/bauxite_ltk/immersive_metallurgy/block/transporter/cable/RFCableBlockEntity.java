@@ -37,7 +37,10 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import org.jetbrains.annotations.NotNull;
 
@@ -46,6 +49,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
+import static net.bauxite_ltk.immersive_metallurgy.block.BlockCapabilityRegistration.forType;
+
+@EventBusSubscriber(modid = IMUtils.MOD_ID)
 public class RFCableBlockEntity extends IEBaseBlockEntity
         implements ICableBEImplements, IEBlockInterfaces.IPlacementInteraction,
         IEBlockInterfaces.IStateBasedDirectional, IEServerTickableBE,
@@ -80,6 +86,14 @@ public class RFCableBlockEntity extends IEBaseBlockEntity
 
     public static RFCableBlockEntity createHv(BlockPos pos, BlockState state){
         return new RFCableBlockEntity(IMBlockEntities.ELECTRIC_CABLE_HV.get(), pos, state, 65536,false, IMBlocks.ELECTRIC_CABLE_HV.asItem(), CableCode.HV);
+    }
+
+    @SubscribeEvent
+    public static void registerBlockCapabilities(RegisterCapabilitiesEvent event) {
+        RFCableBlockEntity.registerCapabilities(forType(event, IMBlockEntities.ELECTRIC_CABLE_LV));
+        RFCableBlockEntity.registerCapabilities(forType(event, IMBlockEntities.ELECTRIC_CABLE_MV));
+        RFCableBlockEntity.registerCapabilities(forType(event, IMBlockEntities.ELECTRIC_CABLE_MV_ISOLATED));
+        RFCableBlockEntity.registerCapabilities(forType(event, IMBlockEntities.ELECTRIC_CABLE_HV));
     }
 
     public CableBlockEnergyManager getRFBlockManager() {

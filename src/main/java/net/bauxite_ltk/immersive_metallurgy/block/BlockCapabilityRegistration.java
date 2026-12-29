@@ -30,7 +30,7 @@ public class BlockCapabilityRegistration {
         ImmersiveMetallurgy.LOGGER.info("BlockCapabilityRegistration: Called registerBlockCapabilities");
     }
 
-    private static <BE extends BlockEntity> BlockCapabilityRegistration.BECapabilityRegistrar<BE> forType(
+    public static <BE extends BlockEntity> BlockCapabilityRegistration.BECapabilityRegistrar<BE> forType(
             RegisterCapabilitiesEvent ev, Supplier<BlockEntityType<BE>> type
     )
     {
