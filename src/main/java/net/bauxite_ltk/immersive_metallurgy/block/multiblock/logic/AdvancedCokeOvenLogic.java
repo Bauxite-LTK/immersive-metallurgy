@@ -245,12 +245,6 @@ public class AdvancedCokeOvenLogic implements
 
         public void tickServer(IMultiblockContext<AdvancedCokeOvenLogic.State> context, Consumer<Boolean> shouldUpdate){
 
-            /*  FIXME: / by zero
-            *   IE MultiblockProcess has a bug in tick calculation.
-            *   Energy-per-tick will be zero when processing speed is decelerated to much.
-            *   And in that calculation, Energy-per-tick will act as divisor.
-            *   Which will create java.lang.ArithmeticException: / by zero.
-            */
             // processor do Tick and get status of 'active'
             final boolean active = this.processor.tickServer(this, context.getLevel(), context.getRedstoneInputValue(MF_OFFSETS.get(index).redStone, 0) == 0);
 
