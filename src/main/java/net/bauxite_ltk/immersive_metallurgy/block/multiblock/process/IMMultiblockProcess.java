@@ -216,7 +216,7 @@ public abstract class IMMultiblockProcess<R extends MultiblockRecipe, CTX extend
         // if a recipe cost 10 ticks, then valid ticks are 0-9.
         public int getEnergyShouldExtractTotal(int currentTick){
             if(currentTick < 0 || currentTick >= maxTicks)
-                throw new ValueException(String.format("%d not valid in 0 to %d", currentTick, maxTicks-1));
+                return totalEnergy;
             return Mth.ceil(totalEnergy * (currentTick/(float)(maxTicks-1)));
         }
 

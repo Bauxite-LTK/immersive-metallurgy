@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "s": {
+      "item": "immersiveengineering:slag_brick"
+    }
+  },
+  "pattern": [
+    "s s",
+    "sss",
+    "   "
+  ],
+  "result": {
+    "count": 8,
+    "id": "immersive_metallurgy:casting_channel"
+  }
+}

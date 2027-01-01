@@ -216,7 +216,7 @@ public class BlocklikeFluidTransporterBE extends IEBaseBlockEntity implements IB
         if(handler instanceof BLTSingleFluidUniHandler fluidUniHandler){
             fill = fluidUniHandler.setFluidAmount(fluid, amount);
         }
-        else if(handler.equals(this.tank)){
+        else if(handler.equals(this.tank.getCompactParent())){
             fill = this.tank.setFluidAmount(fluid, amount);
         }
         else{
